@@ -1,14 +1,12 @@
 import { getSaleInvoice, updateSaleInvoice } from '@/api/sale-invoice';
-import BaseInput from '@/components/BaseComponents/BaseInput';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import Loading from '@/components/BaseComponents/Loading';
-import { TableEditData } from '@/components/BaseComponents/TableEditData';
-import { Button } from '@/components/Shadcn/button';
-import {
-  getErrorMessage,
-  toastNotification,
-  zodToFormikValidate,
-} from '@/lib/utils';
+import { BaseInput } from '@/components/common/base-input';
+import { FormGroup } from '@/components/common/form-group';
+import { Loading } from '@/components/common/loading';
+import { EditableTable } from '@/components/common/editable-table';
+import { Button } from '@/components/ui/button';
+import { getErrorMessage } from '@/lib/error';
+import { toastNotification } from '@/lib/toast';
+import { zodToFormikValidate } from '@/lib/formik';
 import {
   editInvoiceSaleSchema,
   type InvoiceSaleEditFormValues,
@@ -25,7 +23,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/Shadcn/tooltip';
+} from '@/components/ui/tooltip';
 
 type InvoicePurchaseEditFormik = FormikProps<InvoiceSaleEditFormValues>;
 
@@ -195,7 +193,7 @@ function SingleSaleInvoice() {
       <div className="flex flex-col gap-4">
         <FormGroup
           label="Mã số thuế đơn vị bán hàng"
-          isRequrired
+          required
           wrapperClass="w-full text-start"
           errorMsg={formikEdit.errors.taxCode}
         >
@@ -211,7 +209,7 @@ function SingleSaleInvoice() {
         </FormGroup>
         <FormGroup
           label="Tên người bán hàng"
-          isRequrired
+          required
           wrapperClass="w-full text-start"
           errorMsg={formikEdit.errors.customerName}
         >
@@ -230,7 +228,7 @@ function SingleSaleInvoice() {
         </FormGroup>
         <FormGroup
           label="Tên đơn vị bán hàng"
-          isRequrired
+          required
           wrapperClass="w-full text-start"
           errorMsg={formikEdit.errors.customerCompanyName}
         >
@@ -253,7 +251,7 @@ function SingleSaleInvoice() {
           <h2 className="text-lg font-semibold">Danh sách sản phẩm</h2>
           <Button onClick={handleAddRow}>Thêm sản phẩm</Button>
         </div>
-        <TableEditData data={items} columns={columns} onChange={setItems} />
+        <EditableTable data={items} columns={columns} onChange={setItems} />
       </div>
 
       <div className="flex justify-end items-center gap-2">

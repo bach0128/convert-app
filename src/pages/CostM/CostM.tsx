@@ -1,32 +1,30 @@
-import { CalendarBase } from '@/components/BaseComponents/Calendar';
-import ExcelUploader from '@/components/BaseComponents/ExcelUploader';
-import { TableData } from '@/components/BaseComponents/TableData';
-import { Button } from '@/components/Shadcn/button';
-import type { ExcelData } from '@/types/excelFile';
+import { DatePicker } from '@/components/common/date-picker';
+import { ExcelUploader } from '@/components/common/excel-uploader';
+import { DataTable } from '@/components/common/data-table';
+import { Button } from '@/components/ui/button';
+import type { ExcelData } from '@/types/excel';
 import { ChevronLeft, File, FilterIcon, Plus, Trash2 } from 'lucide-react';
 import React, { useEffect } from 'react';
 import { useState } from 'react';
 import { Outlet, useNavigate } from 'react-router-dom';
 import { useCostManager } from './hooks';
-import { ConfirmModal } from '@/components/BaseComponents/ConfirmModal';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import BaseInput from '@/components/BaseComponents/BaseInput';
+import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { FormGroup } from '@/components/common/form-group';
+import { BaseInput } from '@/components/common/base-input';
 import { useFormik, type FormikProps } from 'formik';
 import {
   createInvoiceSchema,
   type InvoiceCreateFormValues,
 } from '@/lib/validations/cost.schema';
-import {
-  getErrorMessage,
-  toastNotification,
-  zodToFormikValidate,
-} from '@/lib/utils';
+import { getErrorMessage } from '@/lib/error';
+import { toastNotification } from '@/lib/toast';
+import { zodToFormikValidate } from '@/lib/formik';
 import { useQuery } from '@tanstack/react-query';
 import {
   createPurchaseInvoice,
   getListPurchaseInvoice,
 } from '@/api/purchase-invoice';
-import Loading from '@/components/BaseComponents/Loading';
+import { Loading } from '@/components/common/loading';
 import { subMonths } from 'date-fns';
 
 type InvoiceCreateFormik = FormikProps<InvoiceCreateFormValues>;
@@ -101,13 +99,13 @@ function CostPage() {
           <div className="flex font-medium text-sm items-center justify-center gap-2">
             Từ ngày
             <div>
-              <CalendarBase setDate={setFromDate} date={fromDate} />
+              <DatePicker onChange={setFromDate} value={fromDate} />
             </div>
           </div>
           <div className="flex font-medium text-sm items-center justify-center gap-2">
             Đến ngày
             <div>
-              <CalendarBase setDate={setEndDate} date={endDate} />
+              <DatePicker onChange={setEndDate} value={endDate} />
             </div>
             <Button>
               <FilterIcon />
@@ -129,14 +127,14 @@ function CostPage() {
       </div>
 
       <div className="mt-4">
-        <TableData
+        <DataTable
           columns={columns}
           data={listPurchaseInvoice?.results || []}
-          setRowSelection={setRowSelection}
+          onRowSelectionChange={setRowSelection}
           rowSelection={rowSelection}
         />
       </div>
-      <ConfirmModal
+      <ConfirmDialog
         open={isOpenCreate}
         onOpenChange={setIsOpenCreate}
         title={'Thông tin hóa đơn'}
@@ -145,7 +143,7 @@ function CostPage() {
             <div className="flex items-center gap-2">
               <FormGroup
                 label="Mã số thuế đơn vị bán hàng"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.taxCode}
               >
@@ -164,7 +162,7 @@ function CostPage() {
 
               <FormGroup
                 label="Tên người bán hàng"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.sellerName}
               >
@@ -185,7 +183,7 @@ function CostPage() {
             <div className="flex items-center gap-2">
               <FormGroup
                 label="Tên đơn vị bán hàng"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.sellerCompanyName}
               >
@@ -204,7 +202,7 @@ function CostPage() {
             </div>
 
             <div>
-              <ExcelUploader setData={setExcelData} data={excelData} />
+              <ExcelUploader onChange={setExcelData} />
             </div>
           </div>
         }

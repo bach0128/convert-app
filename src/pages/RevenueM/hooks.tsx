@@ -1,5 +1,4 @@
-// import Status from '@/components/BaseComponents/Status';
-import { ROUTE_PATH } from '@/enum/route-path';
+import { ROUTE_PATH } from '@/constants/routes';
 import type { SaleInvoiceDto } from '@/types/dto/sale-manager';
 import type { ColumnDef } from '@tanstack/react-table';
 import { format } from 'date-fns';

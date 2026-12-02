@@ -1,10 +1,10 @@
-import { TableData } from '@/components/BaseComponents/TableData';
+import { DataTable } from '@/components/common/data-table';
 import { useGroupColumns } from './hooks';
 import { useEffect, useMemo, useState } from 'react';
-import { ConfirmModal } from '@/components/BaseComponents/ConfirmModal';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import BaseInput from '@/components/BaseComponents/BaseInput';
-import SearchInput from '@/components/BaseComponents/SearchInput';
+import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { FormGroup } from '@/components/common/form-group';
+import { BaseInput } from '@/components/common/base-input';
+import { SearchInput } from '@/components/common/search-input';
 import {
   createMaterial,
   deleteMaterial,
@@ -14,8 +14,8 @@ import {
   updateMaterial,
 } from '@/api/material';
 import { useQuery } from '@tanstack/react-query';
-import Loading from '@/components/BaseComponents/Loading';
-import { Button } from '@/components/Shadcn/button';
+import { Loading } from '@/components/common/loading';
+import { Button } from '@/components/ui/button';
 import { File, Plus } from 'lucide-react';
 import {
   Select,
@@ -24,16 +24,17 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/Shadcn/select';
+} from '@/components/ui/select';
 import { useFormik } from 'formik';
-import { toastNotification, zodToFormikValidate } from '@/lib/utils';
+import { toastNotification } from '@/lib/toast';
+import { zodToFormikValidate } from '@/lib/formik';
 import {
   createMaterialSchema,
   updateMaterialSchema,
   type MaterialCreateFormValues,
   type MaterialUpdateFormValues,
 } from '@/lib/validations/material.schema';
-import SelectStatus from '@/components/BaseComponents/SelectStatus';
+import { SelectStatus } from '@/components/common/select-status';
 import type { FormikProps } from 'formik';
 
 type MaterialCreateFormik = FormikProps<MaterialCreateFormValues>;
@@ -181,11 +182,11 @@ function Material() {
       </div>
       {listMaterial && (
         <div className="mt-4">
-          <TableData columns={columns} data={listMaterial.results} />
+          <DataTable columns={columns} data={listMaterial.results} />
         </div>
       )}
 
-      <ConfirmModal
+      <ConfirmDialog
         open={Boolean(isEditing)}
         onOpenChange={setIsEditing}
         title={'Thông tin hàng hóa và dịch vụ'}
@@ -197,7 +198,7 @@ function Material() {
               </FormGroup>
               <FormGroup
                 label="Tên HHDV"
-                isRequrired
+                required
                 errorMsg={formikUpdate.errors.name}
               >
                 <BaseInput
@@ -211,7 +212,7 @@ function Material() {
               </FormGroup>
               <FormGroup
                 label="Nhóm HHDV"
-                isRequrired
+                required
                 errorMsg={formikUpdate.errors.groupId}
               >
                 <Select
@@ -238,14 +239,14 @@ function Material() {
                   </SelectContent>
                 </Select>
               </FormGroup>
-              {/* <FormGroup label="Loại" isRequrired>
+              {/* <FormGroup label="Loại" required>
                 <BaseInput value={dataEditing?.group} />
               </FormGroup> */}
             </div>
             <div className="grid grid-cols-2 items-center gap-3 w-full">
               <FormGroup
                 label="ĐVT"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikUpdate.errors.unitId}
               >
@@ -269,12 +270,12 @@ function Material() {
                   </SelectContent>
                 </Select>
               </FormGroup>
-              {/* <FormGroup label="Nguồn gốc" isRequrired>
+              {/* <FormGroup label="Nguồn gốc" required>
                 <BaseInput defaultValue={dataEditing?.provider} />
               </FormGroup> */}
               <FormGroup
                 label="Giá bán ra"
-                isRequrired
+                required
                 errorMsg={formikUpdate.errors.price}
               >
                 <BaseInput
@@ -294,14 +295,14 @@ function Material() {
               {/* <FormGroup
                 label="Giảm thuế giá trị gia tăng"
                 wrapperClass="w-full"
-                isRequrired
+                required
               >
                 <BaseInput />
               </FormGroup> */}
               <FormGroup
                 label="Trạng thái sử dụng"
                 wrapperClass="w-full"
-                isRequrired
+                required
                 errorMsg={formikUpdate.errors.statusId}
               >
                 <SelectStatus
@@ -328,10 +329,10 @@ function Material() {
           setIdEdit('');
           setIsEditing(false);
         }}
-        minWidth={'1000px'}
+        className="lg:min-w-[1000px]"
       />
 
-      <ConfirmModal
+      <ConfirmDialog
         open={Boolean(isCreate)}
         onOpenChange={setIsCreate}
         title={'Tạo mới hàng hóa và dịch vụ'}
@@ -340,7 +341,7 @@ function Material() {
             <div className="flex gap-3 justify-center">
               <FormGroup
                 label="Tên HHDV"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.name}
               >
@@ -355,7 +356,7 @@ function Material() {
               </FormGroup>
               <FormGroup
                 label="Nhóm HHDV"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.groupId}
               >
@@ -378,14 +379,14 @@ function Material() {
                   </SelectContent>
                 </Select>
               </FormGroup>
-              {/* <FormGroup label="Loại" isRequrired>
+              {/* <FormGroup label="Loại" required>
                 <BaseInput value={dataEditing?.category} />
               </FormGroup> */}
             </div>
             <div className="flex gap-3 w-full justify-center">
               <FormGroup
                 label="ĐVT"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.unitId}
               >
@@ -408,12 +409,12 @@ function Material() {
                   </SelectContent>
                 </Select>
               </FormGroup>
-              {/* <FormGroup label="Nguồn gốc" isRequrired>
+              {/* <FormGroup label="Nguồn gốc" required>
                 <BaseInput defaultValue={dataEditing?.provider} />
               </FormGroup> */}
               <FormGroup
                 label="Giá bán ra"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.price}
               >
@@ -434,7 +435,7 @@ function Material() {
               <FormGroup
                 label="Giảm thuế giá trị gia tăng"
                 wrapperClass="w-full"
-                isRequrired
+                required
               >
                 <BaseInput />
               </FormGroup>
@@ -455,10 +456,10 @@ function Material() {
           setIsCreate(false);
           formikCreate.resetForm();
         }}
-        minWidth={'1000px'}
+        className="lg:min-w-[1000px]"
       />
 
-      <ConfirmModal
+      <ConfirmDialog
         open={isDelete}
         onOpenChange={setIsDelete}
         title={'Xóa hàng hóa'}

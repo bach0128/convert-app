@@ -1,5 +1,5 @@
-import type { APIResponse, PaginatedResponse } from '@/enum/api';
-import { axiosAPIBaseConfig } from './axios';
+import type { ApiResponse, PaginatedResponse } from '@/types/api';
+import { http } from '@/lib/http';
 import type {
   CreateSaleInvoice,
   SaleInvoiceDto,
@@ -7,16 +7,12 @@ import type {
 
 export const getListSaleInvoice = async () => {
   const response =
-    await axiosAPIBaseConfig.get<PaginatedResponse<SaleInvoiceDto>>(
-      '/sale-invoice'
-    );
+    await http.get<PaginatedResponse<SaleInvoiceDto>>('/sale-invoice');
   return response.data;
 };
 
 export const getSaleInvoice = async (id: string) => {
-  const response = await axiosAPIBaseConfig.get<SaleInvoiceDto>(
-    `/sale-invoice/${id}`
-  );
+  const response = await http.get<SaleInvoiceDto>(`/sale-invoice/${id}`);
   return response.data;
 };
 
@@ -24,8 +20,8 @@ export const updateSaleInvoice = async (
   id: string,
   data: CreateSaleInvoice
 ) => {
-  const response = await axiosAPIBaseConfig.patch<
-    APIResponse<{
+  const response = await http.patch<
+    ApiResponse<{
       success: boolean;
       message: string;
       errors: ArrayLike<{
@@ -39,7 +35,7 @@ export const updateSaleInvoice = async (
 };
 
 // export const createSaleInvoice = async (data: CreatePurchaseInvoice) => {
-//   const response = await axiosAPIBaseConfig.post<{
+//   const response = await http.post<{
 //     success: boolean;
 //     inserted: number;
 //   }>('/sale-invoice/import', data);

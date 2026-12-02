@@ -1,21 +1,21 @@
-import { CalendarBase } from '@/components/BaseComponents/Calendar';
-import ExcelUploader from '@/components/BaseComponents/ExcelUploader';
-import { TableData } from '@/components/BaseComponents/TableData';
-import { Button } from '@/components/Shadcn/button';
-import type { ExcelData } from '@/types/excelFile';
+import { DatePicker } from '@/components/common/date-picker';
+import { ExcelUploader } from '@/components/common/excel-uploader';
+import { DataTable } from '@/components/common/data-table';
+import { Button } from '@/components/ui/button';
+import type { ExcelData } from '@/types/excel';
 import { ChevronLeft, File, FilterIcon, Plus, Trash2 } from 'lucide-react';
 import React from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCostManager } from './hooks';
-import { ConfirmModal } from '@/components/BaseComponents/ConfirmModal';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import BaseInput from '@/components/BaseComponents/BaseInput';
+import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { FormGroup } from '@/components/common/form-group';
+import { BaseInput } from '@/components/common/base-input';
 import { useFormik, type FormikProps } from 'formik';
-import { zodToFormikValidate } from '@/lib/utils';
+import { zodToFormikValidate } from '@/lib/formik';
 import { useQuery } from '@tanstack/react-query';
 // import { createPurchaseInvoice } from '@/api/purchase-invoice';
-import Loading from '@/components/BaseComponents/Loading';
+import { Loading } from '@/components/common/loading';
 import { getListSaleInvoice } from '@/api/sale-invoice';
 import {
   createInvoiceSaleSchema,
@@ -32,7 +32,7 @@ function RevenuePage() {
     new Date()
   );
   const [endDate, setEndDate] = React.useState<Date | undefined>(new Date());
-  const [excelData, setExcelData] = useState<ExcelData[]>([]);
+  const [, setExcelData] = useState<ExcelData[]>([]);
 
   const {
     data: listSaleInvoice,
@@ -87,13 +87,13 @@ function RevenuePage() {
           <div className="flex font-medium text-sm items-center justify-center gap-2">
             Từ ngày
             <div>
-              <CalendarBase setDate={setStartDate} date={startDate} />
+              <DatePicker onChange={setStartDate} value={startDate} />
             </div>
           </div>
           <div className="flex font-medium text-sm items-center justify-center gap-2">
             Đến ngày
             <div>
-              <CalendarBase setDate={setEndDate} date={endDate} />
+              <DatePicker onChange={setEndDate} value={endDate} />
             </div>
             <Button>
               <FilterIcon />
@@ -112,9 +112,9 @@ function RevenuePage() {
       </div>
 
       <div className="mt-4">
-        <TableData columns={columns} data={listSaleInvoice?.results || []} />
+        <DataTable columns={columns} data={listSaleInvoice?.results || []} />
       </div>
-      <ConfirmModal
+      <ConfirmDialog
         open={isOpenCreate}
         onOpenChange={setIsOpenCreate}
         title={'Thông tin hóa đơn'}
@@ -123,7 +123,7 @@ function RevenuePage() {
             <div className="flex items-center gap-2">
               <FormGroup
                 label="Mã số thuế đơn vị mua hàng"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.taxCode}
               >
@@ -142,7 +142,7 @@ function RevenuePage() {
 
               <FormGroup
                 label="Tên người mua hàng"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.customerName}
               >
@@ -163,7 +163,7 @@ function RevenuePage() {
             <div className="flex items-center gap-2">
               <FormGroup
                 label="Tên đơn vị mua hàng"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formikCreate.errors.customerCompanyName}
               >
@@ -182,7 +182,7 @@ function RevenuePage() {
             </div>
 
             <div>
-              <ExcelUploader setData={setExcelData} data={excelData} />
+              <ExcelUploader onChange={setExcelData} />
             </div>
           </div>
         }

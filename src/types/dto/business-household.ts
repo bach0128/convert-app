@@ -1,4 +1,4 @@
-import type { Status_Business } from '@/enum/Status';
+import type { BusinessStatus } from '@/constants/status';
 
 export interface BusinessHouseholdItem {
   id: string;
@@ -14,7 +14,7 @@ export interface BusinessHouseholdItem {
   taxPaymentMethod: DefaultItem;
   status: {
     id: number;
-    name: Status_Business;
+    name: BusinessStatus;
   };
   industryGroup: DefaultItem;
   email: string;

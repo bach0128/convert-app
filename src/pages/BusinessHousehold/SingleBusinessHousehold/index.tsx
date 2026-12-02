@@ -4,11 +4,11 @@ import {
   getTaxPaymentMethod,
   updateBhh,
 } from '@/api/business-household';
-import BaseInput from '@/components/BaseComponents/BaseInput';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import Loading from '@/components/BaseComponents/Loading';
-import Status from '@/components/BaseComponents/Status';
-import { Button } from '@/components/Shadcn/button';
+import { BaseInput } from '@/components/common/base-input';
+import { FormGroup } from '@/components/common/form-group';
+import { Loading } from '@/components/common/loading';
+import { StatusBadge } from '@/components/common/status-badge';
+import { Button } from '@/components/ui/button';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, Pencil } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -20,8 +20,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/Shadcn/select';
-import { zodToFormikValidate, toastNotification } from '@/lib/utils';
+} from '@/components/ui/select';
+import { zodToFormikValidate } from '@/lib/formik';
+import { toastNotification } from '@/lib/toast';
 import {
   type BusinessUpdateFormValues,
   updateBusinessSchema,
@@ -105,7 +106,7 @@ function SingleBusinessHousehold() {
           Thông tin hộ kinh doanh{' '}
           <span className="font-semibold text-black">&nbsp;-&nbsp;{id}</span>
         </p>
-        {data?.status && <Status status={data?.status.name} />}
+        {data?.status && <StatusBadge status={data?.status.name} />}
       </div>
       <div className="mt-4 flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-4">
@@ -114,7 +115,7 @@ function SingleBusinessHousehold() {
           </FormGroup>
           <FormGroup
             label="Tên hộ kinh doanh"
-            isRequrired={isEditing}
+            required={isEditing}
             errorMsg={formik.errors.name}
           >
             <BaseInput
@@ -129,7 +130,7 @@ function SingleBusinessHousehold() {
         <div className="grid grid-cols-4 gap-4">
           <FormGroup
             label="Người đại diện"
-            isRequrired={isEditing}
+            required={isEditing}
             wrapperClass="col-span-2 text-start"
             errorMsg={formik.errors.owner}
           >
@@ -146,7 +147,7 @@ function SingleBusinessHousehold() {
           </FormGroup>
           <FormGroup
             label="Số điện thoại"
-            isRequrired={!isEditing}
+            required={!isEditing}
             wrapperClass="col-span-1 text-start"
           >
             <BaseInput value={data?.phone} isReadonly id="phone" />
@@ -154,7 +155,7 @@ function SingleBusinessHousehold() {
         </div>
         <FormGroup
           label="Địa chỉ kinh doanh"
-          isRequrired={isEditing}
+          required={isEditing}
           wrapperClass="text-start"
           errorMsg={formik.errors.address}
         >
@@ -170,7 +171,7 @@ function SingleBusinessHousehold() {
         <div className="grid grid-cols-2 gap-4">
           <FormGroup
             label="Ngành nghề kinh doanh chính"
-            isRequrired={isEditing}
+            required={isEditing}
             errorMsg={formik.errors.businessType}
           >
             {isEditing ? (
@@ -206,7 +207,7 @@ function SingleBusinessHousehold() {
           </FormGroup>
           <FormGroup
             label="Hình thức nộp thuế"
-            isRequrired={isEditing}
+            required={isEditing}
             errorMsg={formik.errors.taxPaymentMethod}
           >
             {isEditing ? (

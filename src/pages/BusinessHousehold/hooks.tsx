@@ -1,6 +1,6 @@
-import Status from '@/components/BaseComponents/Status';
-import { Button } from '@/components/Shadcn/button';
-import { ROUTE_PATH } from '@/enum/route-path';
+import { StatusBadge } from '@/components/common/status-badge';
+import { Button } from '@/components/ui/button';
+import { ROUTE_PATH } from '@/constants/routes';
 import type { BusinessHouseholdItem } from '@/types/dto/business-household';
 import type { ColumnDef } from '@tanstack/react-table';
 import { ArrowUpDown } from 'lucide-react';
@@ -52,7 +52,7 @@ export const useBusinessHousehold = () => {
       accessorKey: 'status',
       header: 'Trạng thái',
       cell: (table) => {
-        return <Status status={table.row.original.status.name} />;
+        return <StatusBadge status={table.row.original.status.name} />;
       },
       size: 10,
     },

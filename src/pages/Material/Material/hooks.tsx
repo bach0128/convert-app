@@ -1,12 +1,12 @@
-import { Button } from '@/components/Shadcn/button';
+import { Button } from '@/components/ui/button';
 import { ArrowUpDown, PencilIcon, Trash2 } from 'lucide-react';
 import type { ColumnDef } from '@tanstack/react-table';
-import Status from '@/components/BaseComponents/Status';
+import { StatusBadge } from '@/components/common/status-badge';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/Shadcn/tooltip';
+} from '@/components/ui/tooltip';
 import type { MaterialItem } from '@/types/dto/material';
 
 export const useGroupColumns = (
@@ -79,7 +79,7 @@ export const useGroupColumns = (
       header: 'Trạng thái hoạt động',
       cell: (table) => {
         return (
-          <Status
+          <StatusBadge
             status={table.row.original.status.name}
             wrapperClass="w-full max-w-[200px]"
           />

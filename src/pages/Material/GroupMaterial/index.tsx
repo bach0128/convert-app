@@ -1,14 +1,14 @@
-import { TableData } from '@/components/BaseComponents/TableData';
+import { DataTable } from '@/components/common/data-table';
 import { useGroupColumns } from './hooks';
 import { useMemo, useState } from 'react';
-import { ConfirmModal } from '@/components/BaseComponents/ConfirmModal';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import BaseInput from '@/components/BaseComponents/BaseInput';
-import SearchInput from '@/components/BaseComponents/SearchInput';
+import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { FormGroup } from '@/components/common/form-group';
+import { BaseInput } from '@/components/common/base-input';
+import { SearchInput } from '@/components/common/search-input';
 import { useQuery } from '@tanstack/react-query';
 import { getMaterialGroup } from '@/api/material';
-import Loading from '@/components/BaseComponents/Loading';
-import { Button } from '@/components/Shadcn/button';
+import { Loading } from '@/components/common/loading';
+import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 
 function GroupMaterial() {
@@ -43,11 +43,11 @@ function GroupMaterial() {
       </div>
       {listMg?.results && (
         <div className="mt-4">
-          <TableData columns={columns} data={listMg?.results} />
+          <DataTable columns={columns} data={listMg?.results} />
         </div>
       )}
 
-      <ConfirmModal
+      <ConfirmDialog
         open={Boolean(isEditing)}
         onOpenChange={setIsEditing}
         title={'Thông tin nhóm hàng hóa và dịch vụ'}
@@ -65,18 +65,18 @@ function GroupMaterial() {
               </FormGroup>
             </div>
             <div className="flex items-center gap-3 w-full">
-              <FormGroup label="Nhóm HH&DV" isRequrired wrapperClass="w-full">
+              <FormGroup label="Nhóm HH&DV" required wrapperClass="w-full">
                 <BaseInput defaultValue={dataEditing?.name} />
               </FormGroup>
               <FormGroup
                 label="Trạng thái sử dụng"
                 wrapperClass="w-full"
-                isRequrired
+                required
               >
                 <BaseInput defaultValue={dataEditing?.status.name} />
               </FormGroup>
             </div>
-            <FormGroup label="Loại ngành nghề" isRequrired>
+            <FormGroup label="Loại ngành nghề" required>
               <BaseInput defaultValue={dataEditing?.type} />
             </FormGroup>
           </div>

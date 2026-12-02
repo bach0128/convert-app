@@ -1,4 +1,4 @@
-import type { Status_Business } from '@/enum/Status';
+import type { BusinessStatus } from '@/constants/status';
 
 export interface MaterialGroupItem {
   id: string;
@@ -10,7 +10,7 @@ export interface MaterialGroupItem {
   updated_at: string;
   status: {
     id: number;
-    name: Status_Business;
+    name: BusinessStatus;
   };
 }
 
@@ -21,7 +21,7 @@ export interface MaterialUnitItem {
   updatedAt: string;
   status: {
     id: number;
-    name: Status_Business;
+    name: BusinessStatus;
   };
 }
 
@@ -43,7 +43,7 @@ export interface MaterialItem {
   price: string;
   status: {
     id: number;
-    name: Status_Business;
+    name: BusinessStatus;
   };
   description?: string;
 }

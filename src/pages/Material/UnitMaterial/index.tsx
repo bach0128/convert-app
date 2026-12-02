@@ -1,11 +1,11 @@
-import { TableData } from '@/components/BaseComponents/TableData';
+import { DataTable } from '@/components/common/data-table';
 import { useUnitColumns } from './hooks';
 import { useEffect, useMemo, useState } from 'react';
-import { ConfirmModal } from '@/components/BaseComponents/ConfirmModal';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import BaseInput from '@/components/BaseComponents/BaseInput';
+import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { FormGroup } from '@/components/common/form-group';
+import { BaseInput } from '@/components/common/base-input';
 import { format } from 'date-fns';
-import SearchInput from '@/components/BaseComponents/SearchInput';
+import { SearchInput } from '@/components/common/search-input';
 import {
   createMaterialUnit,
   deleteUnit,
@@ -13,22 +13,20 @@ import {
   updateMaterialUnit,
 } from '@/api/material';
 import { useQuery } from '@tanstack/react-query';
-import Loading from '@/components/BaseComponents/Loading';
-import { Button } from '@/components/Shadcn/button';
+import { Loading } from '@/components/common/loading';
+import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { useFormik } from 'formik';
-import {
-  getErrorMessage,
-  toastNotification,
-  zodToFormikValidate,
-} from '@/lib/utils';
+import { getErrorMessage } from '@/lib/error';
+import { toastNotification } from '@/lib/toast';
+import { zodToFormikValidate } from '@/lib/formik';
 import {
   createMaterialUnitSchema,
   updateMaterialUnitSchema,
   type MaterialUnitCreateFormValues,
   type MaterialUnitUpdateFormValues,
 } from '@/lib/validations/material.schema';
-import SelectStatus from '@/components/BaseComponents/SelectStatus';
+import { SelectStatus } from '@/components/common/select-status';
 import type { FormikProps } from 'formik';
 
 type MaterialUnitCreateFormik = FormikProps<MaterialUnitCreateFormValues>;
@@ -142,18 +140,18 @@ function UnitMaterial() {
       </div>
       {listMu?.results && (
         <div className="mt-4">
-          <TableData columns={columns} data={listMu?.results} />
+          <DataTable columns={columns} data={listMu?.results} />
         </div>
       )}
 
-      <ConfirmModal
+      <ConfirmDialog
         open={isCreate}
         onOpenChange={setIsCreate}
         title={'Tạo đơn vị tính'}
         content={
           <FormGroup
             label="Tên đơn vị tính"
-            isRequrired
+            required
             errorMsg={formikCreate.errors.name}
           >
             <BaseInput
@@ -171,7 +169,7 @@ function UnitMaterial() {
         }}
       />
 
-      <ConfirmModal
+      <ConfirmDialog
         open={Boolean(isEditing)}
         onOpenChange={setIsEditing}
         title={'Chỉnh sửa thông tin đơn vị tính'}
@@ -195,7 +193,7 @@ function UnitMaterial() {
               <FormGroup
                 label="Trạng thái sử dụng"
                 wrapperClass="w-full"
-                isRequrired
+                required
                 errorMsg={formikUpdate.errors.statusId}
               >
                 <SelectStatus
@@ -207,7 +205,7 @@ function UnitMaterial() {
               </FormGroup>
               <FormGroup
                 label="Tên đơn vị tính"
-                isRequrired
+                required
                 errorMsg={formikCreate.errors.name}
               >
                 <BaseInput
@@ -231,7 +229,7 @@ function UnitMaterial() {
         }}
       />
 
-      <ConfirmModal
+      <ConfirmDialog
         open={isDelete}
         onOpenChange={setIsDelete}
         title={'Xóa đơn vị tính'}
