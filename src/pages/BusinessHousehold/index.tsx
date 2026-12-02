@@ -1,6 +1,6 @@
-import SearchInput from '@/components/BaseComponents/SearchInput';
-import { TableData } from '@/components/BaseComponents/TableData';
-import { Button } from '@/components/Shadcn/button';
+import { SearchInput } from '@/components/common/search-input';
+import { DataTable } from '@/components/common/data-table';
+import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -8,13 +8,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/Shadcn/select';
+} from '@/components/ui/select';
 import { useBusinessHousehold } from './hooks';
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { ConfirmModal } from '@/components/BaseComponents/ConfirmModal';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import BaseInput from '@/components/BaseComponents/BaseInput';
+import { ConfirmDialog } from '@/components/common/confirm-dialog';
+import { FormGroup } from '@/components/common/form-group';
+import { BaseInput } from '@/components/common/base-input';
 import { useQuery } from '@tanstack/react-query';
 import {
   createBhh,
@@ -23,9 +23,10 @@ import {
   getIndustryGroup,
   getTaxPaymentMethod,
 } from '@/api/business-household';
-import Loading from '@/components/BaseComponents/Loading';
+import { Loading } from '@/components/common/loading';
 import { useFormik } from 'formik';
-import { toastNotification, zodToFormikValidate } from '@/lib/utils';
+import { toastNotification } from '@/lib/toast';
+import { zodToFormikValidate } from '@/lib/formik';
 import {
   createBusinessSchema,
   type BusinessFormValues,
@@ -155,12 +156,12 @@ function BusinessHousehold() {
         </div>
         {listBhh && (
           <div className="mt-4 max-w-full">
-            <TableData columns={columns} data={listBhh.results} />
+            <DataTable columns={columns} data={listBhh.results} />
           </div>
         )}
       </>
       {/**TODO: add role admin for show this */}
-      <ConfirmModal
+      <ConfirmDialog
         open={isOpenCreate}
         onOpenChange={setIsOpenCreate}
         title={'Tạo hộ kinh doanh mới'}
@@ -169,7 +170,7 @@ function BusinessHousehold() {
             <div className="flex w-full gap-2">
               <FormGroup
                 label="Mã số thuế"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formik.errors.tax_code}
               >
@@ -184,7 +185,7 @@ function BusinessHousehold() {
               </FormGroup>
               <FormGroup
                 label="Tên hộ kinh doanh"
-                isRequrired
+                required
                 wrapperClass="w-full"
                 errorMsg={formik.errors.name}
               >
@@ -199,7 +200,7 @@ function BusinessHousehold() {
             <div className="grid grid-cols-4 gap-2">
               <FormGroup
                 label="Người đại diện"
-                isRequrired
+                required
                 wrapperClass="col-span-2"
                 errorMsg={formik.errors.owner}
               >
@@ -210,11 +211,7 @@ function BusinessHousehold() {
                   isError={!!(formik.touched.owner && formik.errors.owner)}
                 />
               </FormGroup>
-              <FormGroup
-                label="Email"
-                isRequrired
-                errorMsg={formik.errors.email}
-              >
+              <FormGroup label="Email" required errorMsg={formik.errors.email}>
                 <BaseInput
                   id="email"
                   value={formik.values.email}
@@ -224,7 +221,7 @@ function BusinessHousehold() {
               </FormGroup>
               <FormGroup
                 label="Số điện thoại"
-                isRequrired
+                required
                 errorMsg={formik.errors.phone}
               >
                 <BaseInput
@@ -239,7 +236,7 @@ function BusinessHousehold() {
             <div>
               <FormGroup
                 label="Địa chỉ kinh doanh"
-                isRequrired
+                required
                 errorMsg={formik.errors.address}
               >
                 <BaseInput
@@ -253,7 +250,7 @@ function BusinessHousehold() {
             <div className="grid grid-cols-2 gap-2">
               <FormGroup
                 label="Ngành nghề kinh doanh chính"
-                isRequrired
+                required
                 errorMsg={formik.errors.businessType}
               >
                 <Select
@@ -281,7 +278,7 @@ function BusinessHousehold() {
               </FormGroup>
               <FormGroup
                 label="Hình thức nộp thuế"
-                isRequrired
+                required
                 errorMsg={formik.errors.taxPaymentMethod}
               >
                 <Select

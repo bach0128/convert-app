@@ -2,21 +2,19 @@ import {
   getPurchaseInvoice,
   updatePurchaseInvoice,
 } from '@/api/purchase-invoice';
-import BaseInput from '@/components/BaseComponents/BaseInput';
-import FormGroup from '@/components/BaseComponents/FormGroup';
-import Loading from '@/components/BaseComponents/Loading';
-import { TableEditData } from '@/components/BaseComponents/TableEditData';
-import { Button } from '@/components/Shadcn/button';
+import { BaseInput } from '@/components/common/base-input';
+import { FormGroup } from '@/components/common/form-group';
+import { Loading } from '@/components/common/loading';
+import { EditableTable } from '@/components/common/editable-table';
+import { Button } from '@/components/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/Shadcn/tooltip';
-import {
-  getErrorMessage,
-  toastNotification,
-  zodToFormikValidate,
-} from '@/lib/utils';
+} from '@/components/ui/tooltip';
+import { getErrorMessage } from '@/lib/error';
+import { toastNotification } from '@/lib/toast';
+import { zodToFormikValidate } from '@/lib/formik';
 import {
   editInvoicePurchaseSchema,
   type InvoiceEditPurchaseFormValues,
@@ -202,7 +200,7 @@ function SingleCostInvoice() {
       <div className="flex flex-col gap-4">
         <FormGroup
           label="Mã số thuế đơn vị bán hàng"
-          isRequrired
+          required
           wrapperClass="w-full text-start"
           errorMsg={formikEdit.errors.taxCode}
         >
@@ -218,7 +216,7 @@ function SingleCostInvoice() {
         </FormGroup>
         <FormGroup
           label="Tên người bán hàng"
-          isRequrired
+          required
           wrapperClass="w-full text-start"
           errorMsg={formikEdit.errors.sellerName}
         >
@@ -234,7 +232,7 @@ function SingleCostInvoice() {
         </FormGroup>
         <FormGroup
           label="Tên đơn vị bán hàng"
-          isRequrired
+          required
           wrapperClass="w-full text-start"
           errorMsg={formikEdit.errors.sellerCompanyName}
         >
@@ -258,7 +256,7 @@ function SingleCostInvoice() {
           <h2 className="text-lg font-semibold">Danh sách sản phẩm</h2>
           <Button onClick={handleAddRow}>Thêm sản phẩm</Button>
         </div>
-        <TableEditData data={items} columns={columns} onChange={setItems} />
+        <EditableTable data={items} columns={columns} onChange={setItems} />
       </div>
 
       {isEditing && (
